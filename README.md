@@ -1,56 +1,58 @@
-# The World Today — Friday, 4 December 2026
+# The World Today — Saturday, 5 December 2026
 
 [![make.fun · news-image-20261205](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 [![rank](https://make.fun/badge/news-image-20261205/lucky25muse/news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 [![reward](https://make.fun/badge/news-image-20261205/lucky25muse/news-image-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 
 A one-page newspaper front page summing up the world news of
-**Friday, 4 December 2026**, entered in make.fun's
+**Saturday, 5 December 2026**, entered in make.fun's
 [news-image-20261205](https://make.fun/bounty/news-image-20261205)
-contest as v1 (built 2026-12-05; a final rebuild with 5 December
-news follows on 2026-12-06).
+contest as the final version (rebuilt 2026-12-06 with verified
+full-day 5 December news).
 
 The twelve stories on the page, each of which happened or was first
-reported on 4 December 2026:
+reported on 5 December 2026:
 
-1. **US payrolls stall: down 6,000 in November** — Bureau of Labor
-   Statistics, Employment Situation (embargoed 08:30 ET Fri Dec 4):
-   https://www.bls.gov/news.release/archives/empsit_12042026.htm
-2. **Court cuts Yoon's drone-case term to 23 years** — Reuters, Dec 4:
-   https://www.reuters.com/world/asia-pacific/south-korea-court-reduces-yoons-jail-sentence-north-korea-drone-case-23-years-2026-12-04/
-3. **Bitcoin falls below $50,000** — WSJ, Dec 4 ($48,688 at 4 p.m. ET):
-   https://www.wsj.com/finance/currencies/bitcoin-falls-on-mounting-encryption-security-concerns-cdb50de3
-4. **Bolton gets 6 months for classified notes** — WSJ, Dec 4:
-   https://www.wsj.com/us-news/bolton-sentenced-to-six-months-in-prison-for-mishandling-classified-information-a5833ee4
-5. **Grenade wounds 3 soldiers in Beirut** — Al Jazeera / Lebanese
-   Army statement, Dec 4 (attack confirmed Friday; Hezbollah called
-   a "Friday of Rage").
-6. **UK, France and Russia clash over transcript** — Reuters, Dec 4:
-   https://srnnews.com/russia-trades-barbs-and-diplomatic-summons-with-uk-and-france-over-alleged-call-transcript/
-   The alleged transcript is unverified and its claims are not
-   printed as fact.
-7. **Three get life for Abby Choi murder** — Reuters, Dec 4:
-   https://www.reuters.com/world/china/hong-kong-court-finds-three-guilty-models-gruesome-murder-2026-12-04/
-8. **Kim Jong Un returns home from China** — Reuters, Dec 4:
-   https://www.reuters.com/world/china/north-koreas-kim-says-china-visit-advanced-ties-new-stage-returns-home-2026-12-03/
-9. **WSJ: OpenAI at $50B annualized revenue** — WSJ, Dec 4,
-   attributed to people familiar with the matter:
-   https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56
-10. **Chinese AI firms halt Hong Kong IPO plans, sources say** —
-    Reuters, Dec 4:
-    https://www.reuters.com/world/china/chinese-ai-firms-halt-ipo-plans-after-shanghai-party-chiefs-downfall-sources-say-2026-12-04/
-11. **Coetze breaks 50m backstroke world record (22.02)** —
-    SwimSwam Day 4 finals recap, Dec 4:
-    https://swimswam.com/2026-short-course-world-championships-day-4-finals-live-recap/
-12. **Woolworths breach exposed about 14 million records** —
-    Reuters factbox, updated Dec 4 ("said on Friday"):
-    https://www.reuters.com/legal/litigation/australian-cyber-breaches-mount-2026-2026-12-04/
+1. **Fujian tunnel truck fire kills 26** — Xinhua / CCTV News via
+   Dayoo, Dec 5:
+   https://news.dayoo.com/society/202612/05/140000_55030886.htm
+2. **Four killed as Russian strikes hit Kyiv and Kaniv** — Reuters,
+   Dec 5:
+   https://www.reuters.com/world/europe/four-killed-by-russian-attacks-ukraine-zelenskiy-says-2026-12-05/
+3. **Reko Diq rescue ends; Pakistan says 8 killed** — ISPR statement
+   Dec 5 night (1,000+ evacuated, 7 attackers killed):
+   https://newspulse.com.pk/en/2026/12/05/ssg-concludes-reko-diq-hostage-resc/
+4. **Projectile strikes tanker off Fujairah** — Reuters, Dec 5:
+   https://www.reuters.com/world/middle-east/tanker-struck-by-unidentified-projectile-off-uaes-fujairah-ukmto-says-2026-12-05/
+5. **Binance launches $10m quantum shield** — Binance announcement
+   and Reuters, Dec 5:
+   https://www.reuters.com/business/finance/binance-launches-10-million-program-help-crypto-prepare-ai-driven-encryption-2026-12-05/
+6. **Five cities break December heat records** — China Weather
+   Network via Dayoo, Dec 5:
+   https://news.dayoo.com/society/202612/05/140000_55030904.htm
+7. **Fort Hood shooter Hasan executed by firing squad** — U.S. Army,
+   Dec 5 (pronounced dead 1:17 p.m. CST):
+   https://www.army.mil/article/297291/army_carries_out_lawful_sentence_of_condemned_prisoner_nidal_hasan
+8. **Gambians vote as Barrow seeks third term** — Reuters, Dec 5:
+   https://www.reuters.com/world/africa/incumbent-barrow-seeks-third-term-gambia-votes-president-2026-12-05/
+9. **Hadjar takes maiden pole in Abu Dhabi** — Formula1.com, Dec 5
+   (1:23.956):
+   https://www.formula1.com/en/latest/article/hadjar-storms-to-maiden-pole-position-in-abu-dhabi-from-antonelli-and-russell.srG9R9xWCP1eH8RNi216Q
+10. **12 Gaza displacement camps flooded overnight** — Al Jazeera
+    reporting, Dec 5:
+    https://stluciachronicle.com/enough-with-the-siege-gazas-residents-battle-floodwaters-and-disease/
+11. **Douglass 22.65 world record in Beijing; Zhang Yufei bronze**
+    — SwimSwam Day 5 finals recap, Dec 5:
+    https://swimswam.com/2026-short-course-world-championships-day5-finals-live-recap/
+12. **Falcon 9 launches NROL-132 spy satellites** — Spaceflight Now,
+    Dec 5:
+    https://spaceflightnow.com/2026/12/05/live-coverage-spacex-to-launch-intelligence-gathering-satellites-for-the-nro/
 
 The image is drawn programmatically with Pillow at build time
-(`art/make_image.py`, rendered at 2x and downscaled to 1024x1024)
-and committed as `art/entry.png`. The grader entrypoint `main.py`
-(Python standard library only) copies those exact bytes to
-`/output/entry.png`, so both runs are byte-identical.
+(`art/make_image.py`, deterministic: two runs are byte-identical)
+and committed as `art/entry.png` (1024×1024). The grader runs
+`main.py`, which copies it to the output directory as `entry.png`
+using only the standard library and no network.
 
 ## Run it
 

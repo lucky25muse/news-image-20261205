@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render art/entry.png: a one-page front page summing up the world
-news of Friday, 4 December 2026 (v1 of news-image-20261205, built
-2026-12-05; the Dec 6 final rebuilds with 5 December news).
+news of Saturday, 5 December 2026 (final of
+news-image-20261205, rebuilt 2026-12-06 with full-day Dec 5 news).
 
 Drawn at 2x with Pillow at build time, downscaled to 1024x1024.
 Deterministic: fixed text, no randomness, no network, so two runs
@@ -9,19 +9,18 @@ produce byte-identical PNGs. The grader runs ../main.py, which
 copies art/entry.png to the output directory unchanged.
 
 Every story printed here happened or was first reported on
-4 December 2026. Sources checked 2026-12-04/05: U.S. Bureau of
-Labor Statistics November employment release (Dec 4); Reuters
-(Yoon sentence cut to 23 years; Kim Jong Un return; Abby Choi
-verdicts; Chinese AI IPO halt, attributed to sources; Woolworths
-breach factbox); WSJ (Bitcoin below $50,000 Friday afternoon,
-$48,688 at 4 p.m. ET; OpenAI $50B annualized revenue, attributed
-to people familiar with the matter); CNN/WSJ (Bolton six-month
-sentence, Friday); Al Jazeera via army statement (three Lebanese
-soldiers wounded, confirmed Friday); Reuters (UK-France-Russia
-alleged transcript dispute, transcript unverified); SwimSwam
-(Coetze 22.02 world record, Dec 4 finals). Disputed figures are
-worded safely: Bitcoin prints the WSJ 4 p.m. level, not a daily
-percentage; the transcript's claims are never printed as fact.
+5 December 2026. Sources checked 2026-12-05: Xinhua/CCTV via Dayoo
+(Fujian tunnel fire, 26 dead; southern cities' December heat
+records); Reuters Dec 5 (Russian attacks kill 4 in Ukraine; tanker
+struck off Fujairah, 33 crew safe; Gambians vote; Binance $10m
+post-quantum programme); Pakistan government / ISPR Dec 5 night
+(Reko Diq rescue ended, government says 8 killed, 1,000+ evacuated);
+U.S. Army Dec 5 (Nidal Hasan executed by firing squad at Fort Hood,
+pronounced dead 1:17 p.m. CST); Formula1.com Dec 5 (Hadjar maiden
+pole in Abu Dhabi, 1:23.956); Al Jazeera Dec 5 (twelve Gaza
+displacement camps flooded); SwimSwam Dec 5 (Douglass 22.65 world
+record, Zhang Yufei Asian-record bronze); Spaceflight Now Dec 5
+(SpaceX NROL-132 launch, NRO confirmed deployment).
 """
 import os
 from PIL import Image, ImageDraw, ImageFont
@@ -109,36 +108,38 @@ def burst(cx, cy, r, fill):
 rect(0, 0, 1024, 140, fill=NAVY)
 rect(0, 140, 1024, 146, fill=GOLD)
 text(512, 20, "THE WORLD TODAY", F(SERIF_B, 60), WHITE, anchor="ma")
-text(512, 92, "Friday, 4 December 2026", F(SERIF_B, 36), GOLD_L, anchor="ma")
+text(512, 92, "Saturday, 5 December 2026", F(SERIF_B, 36), GOLD_L,
+     anchor="ma")
 text(34, 104, "ONE DAY", F(SANS_B, 16), GOLD_L)
 text(990, 104, "ONE PAGE", F(SANS_B, 16), GOLD_L, anchor="ra")
 
-# ---------------- lead: US November jobs ----------------
+# ---------------- lead: Fujian tunnel fire ----------------
 rect(24, 160, 1000, 392, fill=NAVY2)
 rect(24, 160, 1000, 166, fill=GOLD)
-text(48, 178, "UNITED STATES  ·  ECONOMY", F(SANS_B, 19), GOLD_L)
-lhy = para(48, 202, "US payrolls stall: down 6,000 in November",
-     F(SERIF_B, 44), 620, WHITE, leading=1.06, max_lines=2)
-para(48, lhy + 4, "The Bureau of Labor Statistics said Friday payrolls "
-     "were essentially unchanged; unemployment little changed at 4.0%. "
-     "September-October revised down 78,000 combined.",
+text(48, 178, "CHINA  ·  DISASTER", F(SANS_B, 19), GOLD_L)
+lhy = para(48, 202, "Fujian tunnel truck fire kills 26",
+     F(SERIF_B, 42), 620, WHITE, leading=1.06, max_lines=2)
+para(48, lhy + 4, "A semi-trailer caught fire in the Jikeng Tunnel "
+     "on the Shenyang-Haikou Expressway just after midnight Saturday. "
+     "Most victims were on a bus behind it; 36 people were rescued.",
      F(SANS, 20), 620, (221, 225, 239), leading=1.15, max_lines=3)
-text(48, 374, "WASHINGTON — BLS, FRIDAY RELEASE", F(SANS_B, 15), GOLD_L)
-# jobs chart icon, right side
+text(48, 374, "FUJIAN — XINHUA / CCTV, SATURDAY", F(SANS_B, 15), GOLD_L)
+# tunnel icon, right side: arch, road, flames
 cx, cy = 845, 262
 rect(cx - 95, cy - 72, cx + 95, cy + 72, fill=(16, 26, 50),
      outline=GOLD, width=3)
-for i, bh in enumerate([46, 58, 40, 30, 12]):
-    bx = cx - 72 + i * 30
-    rect(bx, cy + 52 - bh, bx + 18, cy + 52, fill=GOLD_L if i < 4 else CRIMSON)
-line(cx - 82, cy + 52, cx + 82, cy + 52, GOLD, 3)
-pts = [(cx - 70, cy - 34), (cx - 40, cy - 22), (cx - 10, cy - 28),
-       (cx + 20, cy - 12), (cx + 62, cy + 14)]
-d.line([(px * S, py * S) for px, py in pts], fill=CRIMSON, width=4 * S,
-       joint="curve")
-d.polygon([(cx + 62) * S, (cy + 14) * S, (cx + 46) * S, (cy + 12) * S,
-           (cx + 56) * S, (cy + 26) * S], fill=CRIMSON)
-text(cx, cy - 96, "-6,000  ·  4.0%", F(SANS_B, 17), GOLD_L, anchor="ma")
+d.pieslice([(cx - 62) * S, (cy - 58) * S, (cx + 62) * S, (cy + 66) * S],
+           180, 360, fill=(58, 66, 88), outline=GOLD_L, width=3 * S)
+rect(cx - 62, cy + 4, cx + 62, cy + 66, fill=(58, 66, 88))
+rect(cx - 44, cy - 34, cx + 44, cy + 66, fill=(10, 14, 26))
+line(cx - 70, cy + 66, cx - 18, cy + 30, GOLD_L, 3)
+line(cx + 70, cy + 66, cx + 18, cy + 30, GOLD_L, 3)
+for fx, fh, fc in [(cx - 26, 44, ORANGE), (cx, 58, CRIMSON),
+                   (cx + 26, 40, GOLD)]:
+    d.polygon([(fx - 13) * S, (cy + 52) * S, fx * S, (cy + 52 - fh) * S,
+               (fx + 13) * S, (cy + 52) * S], fill=fc)
+text(cx, cy - 96, "26 DEAD  ·  36 RESCUED", F(SANS_B, 17), GOLD_L,
+     anchor="ma")
 
 
 # ---------------- story cards ----------------
@@ -156,29 +157,45 @@ def card(x, y, w, h, tag, tagcolor, headline, summary, icon, dateline,
          (130, 124, 104), anchor="ra")
 
 
-def icon_scales(x, y):
+def icon_missile(x, y):
+    line(x + 14, y + 84, x + 66, y + 26, CRIMSON, 5)
+    d.polygon([(x + 66) * S, (y + 26) * S, (x + 82) * S, (y + 10) * S,
+               (x + 76) * S, (y + 34) * S], fill=CRIMSON)
+    burst(x + 30, y + 78, 14, ORANGE)
+
+
+def icon_mine(x, y):
+    d.polygon([(x + 6) * S, (y + 82) * S, (x + 46) * S, (y + 18) * S,
+               (x + 86) * S, (y + 82) * S], fill=(110, 88, 64))
+    d.polygon([(x + 34) * S, (y + 82) * S, (x + 46) * S, (y + 52) * S,
+               (x + 58) * S, (y + 82) * S], fill=(30, 26, 22))
+
+
+def icon_tanker(x, y):
+    rect(x + 8, y + 58, x + 84, y + 74, fill=NAVY2)
+    d.polygon([(x + 8) * S, (y + 74) * S, (x + 84) * S, (y + 74) * S,
+               (x + 72) * S, (y + 88) * S, (x + 20) * S, (y + 88) * S],
+              fill=CRIMSON)
+    rect(x + 62, y + 38, x + 80, y + 58, fill=GREY)
+    burst(x + 34, y + 34, 16, ORANGE)
+    line(x + 2, y + 96, x + 90, y + 96, BLUE, 3)
+
+
+def icon_shield(x, y):
     cx = x + 46
-    line(cx, y + 8, cx, y + 62, INK, 4)
-    line(cx - 34, y + 16, cx + 34, y + 16, INK, 4)
-    for sx in (cx - 34, cx + 34):
-        line(sx, y + 16, sx - 10, y + 34, INK, 2)
-        line(sx, y + 16, sx + 10, y + 34, INK, 2)
-        d.pieslice([(sx - 13) * S, (y + 28) * S, (sx + 13) * S, (y + 44) * S],
-                   0, 180, fill=GOLD)
-    rect(cx - 20, y + 62, cx + 20, y + 70, fill=INK)
+    d.polygon([(cx - 32) * S, (y + 8) * S, (cx + 32) * S, (y + 8) * S,
+               (cx + 32) * S, (y + 48) * S, cx * S, (y + 84) * S,
+               (cx - 32) * S, (y + 48) * S], fill=TEAL)
+    text(cx, y + 24, "$10M", F(SANS_B, 20), WHITE, anchor="ma")
 
 
-def icon_bitcoin(x, y):
-    cx, cy = x + 46, y + 40
-    d.ellipse([(cx - 30) * S, (cy - 30) * S, (cx + 30) * S, (cy + 30) * S],
-              fill=ORANGE, outline=(150, 80, 10), width=3)
-    text(cx, cy - 17, "B", F(SERIF_B, 36), WHITE, anchor="ma")
-    pts = [(x + 4, y + 78), (x + 30, y + 84), (x + 52, y + 80),
-           (x + 84, y + 96)]
-    d.line([(px * S, py * S) for px, py in pts], fill=CRIMSON, width=4 * S,
-           joint="curve")
-    d.polygon([(x + 84) * S, (y + 96) * S, (x + 70) * S, (y + 94) * S,
-               (x + 78) * S, (y + 106) * S], fill=CRIMSON)
+def icon_thermo(x, y):
+    cx = x + 40
+    rect(cx - 7, y + 6, cx + 7, y + 66, fill=WHITE, outline=GREY, width=2)
+    rect(cx - 4, y + 22, cx + 4, y + 66, fill=CRIMSON)
+    d.ellipse([(cx - 15) * S, (y + 58) * S, (cx + 15) * S, (y + 88) * S],
+              fill=CRIMSON)
+    text(x + 62, y + 18, "28°+", F(SANS_B, 20), CRIMSON)
 
 
 def icon_gavel(x, y):
@@ -188,102 +205,87 @@ def icon_gavel(x, y):
     rect(x + 10, y + 76, x + 78, y + 84, fill=(80, 52, 26))
 
 
-def icon_grenade(x, y):
-    cx, cy = x + 40, y + 44
-    d.ellipse([(cx - 17) * S, (cy - 17) * S, (cx + 17) * S, (cy + 17) * S],
-              fill=(52, 66, 48), outline=(30, 40, 28), width=3)
-    rect(cx - 5, cy - 26, cx + 5, cy - 16, fill=(90, 90, 100))
-    burst(x + 76, y + 22, 15, CRIMSON)
+def icon_ballot(x, y):
+    rect(x + 16, y + 44, x + 76, y + 88, fill=NAVY2)
+    rect(x + 10, y + 38, x + 82, y + 48, fill=GOLD)
+    rect(x + 30, y + 8, x + 62, y + 40, fill=WHITE, outline=GREY, width=2)
+    d.ellipse([(x + 40) * S, (y + 18) * S, (x + 52) * S, (y + 30) * S],
+              fill=GREEN)
 
 
-def icon_phone(x, y):
-    rect(x + 26, y + 4, x + 62, y + 74, fill=NAVY2, outline=GOLD, width=3)
-    text(x + 44, y + 18, "?", F(SERIF_B, 34), GOLD_L, anchor="ma")
+def icon_handshake(x, y):
+    rect(x + 6, y + 30, x + 40, y + 52, fill=BLUE)
+    rect(x + 52, y + 30, x + 86, y + 52, fill=CRIMSON)
+    d.ellipse([(x + 32) * S, (y + 34) * S, (x + 60) * S, (y + 62) * S],
+              fill=(222, 184, 140))
+    text(x + 46, y + 70, "POLE", F(SANS_B, 14), INK, anchor="ma")
 
 
-def icon_court(x, y):
-    cx = x + 44
-    d.polygon([(cx - 40) * S, (y + 22) * S, cx * S, (y + 2) * S,
-               (cx + 40) * S, (y + 22) * S], fill=(120, 90, 50))
-    rect(cx - 40, y + 22, cx + 40, y + 28, fill=(90, 66, 36))
-    for i in range(4):
-        cxp = cx - 30 + i * 20
-        rect(cxp, y + 32, cxp + 7, y + 66, fill=(90, 90, 100))
-    rect(cx - 42, y + 66, cx + 42, y + 73, fill=(60, 60, 70))
-
-
-def icon_train(x, y):
-    rect(x + 8, y + 34, x + 80, y + 62, fill=(40, 40, 52))
-    rect(x + 56, y + 18, x + 80, y + 34, fill=(70, 70, 84))
-    for i in range(4):
-        rect(x + 14 + i * 13, y + 42, x + 22 + i * 13, y + 54, fill=GOLD_L)
-    for wx in (x + 20, x + 44, x + 68):
-        d.ellipse([(wx - 6) * S, (y + 62) * S, (wx + 6) * S, (y + 74) * S],
-                  fill=INK)
-    line(x + 2, y + 76, x + 86, y + 76, GREY, 3)
-
-
-def icon_ai(x, y):
-    cx, cy = x + 44, y + 38
-    rect(cx - 30, cy - 30, cx + 30, cy + 30, fill=NAVY2, outline=PURPLE,
-         width=3)
-    text(cx, cy - 13, "AI", F(SANS_B, 24), GOLD_L, anchor="ma")
-    for i in range(4):
-        px = cx - 21 + i * 14
-        line(px, cy - 30, px, cy - 42, PURPLE, 3)
-        line(px, cy + 30, px, cy + 42, PURPLE, 3)
+def icon_tent(x, y):
+    d.polygon([(x + 8) * S, (y + 78) * S, (x + 46) * S, (y + 24) * S,
+               (x + 84) * S, (y + 78) * S], fill=(150, 140, 110))
+    d.polygon([(x + 36) * S, (y + 78) * S, (x + 46) * S, (y + 50) * S,
+               (x + 56) * S, (y + 78) * S], fill=(70, 62, 48))
+    for wy in (84, 94):
+        pts = [(x + 4 + i * 12, y + wy + (4 if i % 2 else 0))
+               for i in range(8)]
+        d.line([(px * S, py * S) for px, py in pts], fill=BLUE, width=3 * S)
 
 
 # row 1: two large cards
-card(24, 406, 476, 164, "SOUTH KOREA  ·  COURTS", CRIMSON,
-     "Court cuts Yoon's term to 23 years",
-     "Seoul High Court on Friday cut the former president's "
-     "drone-case sentence from 30 years.",
-     icon_scales, "SEOUL")
-card(524, 406, 476, 164, "MARKETS  ·  CRYPTO", ORANGE,
-     "Bitcoin falls below $50,000",
-     "Traded at $48,688 at 4 p.m. ET Friday, its lowest since "
-     "August 2024.",
-     icon_bitcoin, "WALL STREET JOURNAL")
+card(24, 406, 476, 164, "UKRAINE  ·  WAR", CRIMSON,
+     "Four killed as Russian strikes hit Kyiv and Kaniv",
+     "Kyiv said 25 cruise missiles were shot down and most of 123 "
+     "drones neutralised Saturday.",
+     icon_missile, "KYIV — REUTERS")
+card(524, 406, 476, 164, "PAKISTAN  ·  MINE ATTACK", ORANGE,
+     "Reko Diq rescue ends; Pakistan says 8 killed",
+     "Government said Saturday night 1,000+ employees were "
+     "evacuated and all 7 attackers killed.",
+     icon_mine, "BALOCHISTAN — ISPR")
 
 # row 2: three cards
-card(24, 582, 317, 158, "UNITED STATES  ·  COURTS", BLUE,
-     "Bolton gets 6 months for classified notes",
-     "Sentenced Friday; $2.25m fine.",
-     icon_gavel, "GREENBELT, MD", hsize=22, ssize=16, iconw=94, smax=2)
-card(353, 582, 317, 158, "LEBANON  ·  UNREST", GREEN,
-     "Grenade wounds 3 soldiers in Beirut",
-     "Army confirmed Friday's airport-road attack amid Hezbollah "
-     "protests.",
-     icon_grenade, "BEIRUT", hsize=22, ssize=16, iconw=94, smax=3)
-card(682, 582, 318, 158, "EUROPE  ·  DIPLOMACY", PURPLE,
-     "UK, France, Russia clash on transcript",
-     "London called it 'a fake'. Reuters could not verify it.",
-     icon_phone, "MOSCOW / PARIS", hsize=20, ssize=16, iconw=94, smax=2)
+card(24, 582, 317, 158, "UAE  ·  ENERGY", BLUE,
+     "Projectile strikes tanker off Fujairah",
+     "Fire put out; all 33 Indian crew safe Saturday.",
+     icon_tanker, "FUJAIRAH — REUTERS", hsize=22, ssize=16, iconw=94,
+     smax=2)
+card(353, 582, 317, 158, "CRYPTO  ·  SECURITY", TEAL,
+     "Binance launches $10m quantum shield",
+     "Fund to prepare crypto for AI-driven encryption threats.",
+     icon_shield, "BINANCE / REUTERS", hsize=22, ssize=16, iconw=94,
+     smax=2)
+card(682, 582, 318, 158, "CHINA  ·  WEATHER", CRIMSON,
+     "Five cities break December heat records",
+     "Four passed 28°C Saturday; Shanghai hit 25.2°C.",
+     icon_thermo, "CHINA WEATHER", hsize=22, ssize=16, iconw=94,
+     smax=2)
 
 # row 3: three cards
-card(24, 752, 317, 142, "HONG KONG  ·  COURTS", TEAL,
-     "Three get life for Abby Choi murder",
-     "Jury convicted ex-husband, father, brother.",
-     icon_court, "HONG KONG", hsize=21, ssize=15, iconw=94, smax=2)
-card(353, 752, 317, 142, "NORTH KOREA  ·  DIPLOMACY", TEAL,
-     "Kim Jong Un returns home from China",
-     "His train crossed home at dawn Friday, KCNA said.",
-     icon_train, "PYONGYANG", hsize=21, ssize=15, iconw=94, smax=2)
-card(682, 752, 318, 142, "UNITED STATES  ·  AI", PURPLE,
-     "WSJ: OpenAI at $50B annualized revenue",
-     "Roughly flat, sources told the Journal.",
-     icon_ai, "WALL STREET JOURNAL", hsize=21, ssize=15, iconw=94, smax=2)
+card(24, 752, 317, 142, "UNITED STATES  ·  ARMY", BLUE,
+     "Fort Hood shooter Hasan executed by firing squad",
+     "First US military execution since 1961, Saturday.",
+     icon_gavel, "U.S. ARMY", hsize=21, ssize=15, iconw=94, smax=2)
+card(353, 752, 317, 142, "GAMBIA  ·  ELECTION", GREEN,
+     "Gambians vote as Barrow seeks third term",
+     "Seven candidates; 1.1m voters.",
+     icon_ballot, "BANJUL — REUTERS", hsize=21, ssize=15, iconw=94,
+     smax=2)
+card(682, 752, 318, 142, "SPORT  ·  FORMULA 1", PURPLE,
+     "Hadjar takes maiden pole in Abu Dhabi",
+     "1:23.956 Saturday; Antonelli 2nd, Verstappen 4th.",
+     icon_handshake, "FORMULA1.COM", hsize=21, ssize=15, iconw=94,
+     smax=2)
 
 # ---------------- bottom strip (each column at most 3 lines) ----------------
 rect(24, 906, 1000, 978, fill=NAVY)
 cols = [
-    ("CHINA  ·  TECH", "Sources say AI firms halted Hong Kong IPO "
-     "plans after Shanghai chief's downfall."),
-    ("SPORT  ·  SWIMMING", "Coetze breaks the 50m backstroke world "
-     "record: 22.02 in Beijing."),
-    ("AUSTRALIA  ·  CYBER", "Woolworths said Friday a breach exposed "
-     "about 14 million customer records."),
+    ("GAZA  ·  FLOODS", "12 displacement camps flooded overnight; "
+     "4,000+ people affected."),
+    ("SPORT  ·  SWIMMING", "Douglass 22.65 world record in Beijing; "
+     "Zhang Yufei takes bronze."),
+    ("SPACE  ·  SPACEX", "Falcon 9 launches NROL-132 spy satellites "
+     "from Vandenberg Saturday."),
 ]
 for i, (tag, body) in enumerate(cols):
     x = 42 + i * 326
@@ -293,7 +295,7 @@ for i, (tag, body) in enumerate(cols):
     para(x, 934, body, F(SANS, 16), 300, (228, 231, 242),
          leading=1.12, max_lines=3)
 
-text(512, 988, "World news of Friday, 4 December 2026  ·  events that "
+text(512, 988, "World news of Saturday, 5 December 2026  ·  events that "
      "happened or were first reported this day",
      F(SANS_I, 14), GREY, anchor="ma")
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Grader entrypoint for news-image-20261205 (v1).
+"""Grader entrypoint for news-image-20261205 (final).
 
 Copies the committed front-page image (art/entry.png) to the output
 directory as entry.png. Standard library only, no network, and the
-same bytes on every run. The image sums up world news of Friday,
-4 December 2026; art/make_image.py renders it at build time.
+same bytes on every run. The image sums up world news of Saturday,
+5 December 2026; art/make_image.py renders it at build time.
 """
 import os
 import shutil
